@@ -1,220 +1,58 @@
 # ICMon
 
-ICMon is a 2D adventure and turn-based battle game inspired by Pokémon. Players explore the game world, interact with characters, complete quests, collect Pokémon, and battle rival trainers on their journey to become an ICMon Trainer.
+> A 2D adventure game with turn-based battles, inspired by Pokémon and written in Java.
 
 ## Overview
 
-The adventure begins in the protagonist's house, where they receive guidance from the ICShopAssistant and Professor Oak. Players explore different areas, collect Pokémon, engage in trainer battles, and ultimately face their rival Garry in a final showdown.
-
-The game combines exploration, quest progression, NPC interactions, Pokémon collection, and strategic turn-based combat.
-
----
+You start at home and set out to become an ICMon trainer. Along the way you meet Professor Oak, receive your first Pokémon, collect the ICBall and battle trainers, ending with a showdown against your rival, Garry.
 
 ## Features
 
-### Exploration
-- Navigate through multiple interconnected areas.
-- Discover hidden locations and new environments.
-- Interact with NPCs and objects throughout the world.
+- Several connected areas, including a town, lab, shop, house and arena
+- Story driven by events and dialogue
+- Turn-based battles that pause the rest of the game
+- A growing Pokémon collection
 
-### Quest System
-- Receive objectives from Professor Oak and other NPCs.
-- Follow quest progression through dialogue and interactions.
-- Collect important items required to advance the story.
+Features added beyond the assignment:
 
-### Turn-Based Battles
-- Battle rival trainers.
-- Manage Pokémon health points (HP).
-- Win battles to progress through the storyline.
-
-### Pokémon Collection
-- Receive your first Pokémon from Professor Oak.
-- Unlock additional Pokémon by exploring the world and winning battles.
-- Build your collection throughout the adventure.
-
----
-
-## Game Controls
+- **Event manager** that tracks new, active and completed events in one place
+- **Two areas:** GhostTown and the shop assistant's bedroom
+- **Two Pokémon:** Charizard, which you can collect, and a decorative Pikachu
+- **Motorbike animation** that you can switch on and off
 
 | Action | Key |
-|----------|----------|
-| Move Character | Arrow Keys |
-| Interact / Dialogue | Space |
-| Interact / Collect Items | L |
-| Toggle Motorbike Sprite | B |
+|---|---|
+| Move | Arrow keys |
+| Talk or continue dialogue | `Space` |
+| Interact or collect an item | `L` |
+| Choose a battle action | `←` `→`, then `Enter` |
+| Switch the motorbike on or off | `B` |
 
----
+## Tech Stack
 
-## Storyline
+Java 17, Maven, Swing
 
-### Beginning the Journey
-The protagonist starts inside their home and meets the ICShopAssistant, who directs them toward Professor Oak's laboratory.
+## How to Run
 
-### Meeting Professor Oak
-Professor Oak introduces the protagonist to the world of ICMon and provides their first Pokémon.
-
-### Finding the ICBall
-Players explore the world while receiving guidance from NPCs to locate and collect the ICBall.
-
-### Trainer Battles
-Throughout the adventure, the protagonist encounters rival trainers and participates in turn-based battles.
-
-### Final Showdown
-The story culminates in a battle against Garry, the protagonist's rival. Victory marks the successful completion of the journey.
-
----
-
-## Main Characters
-
-### Protagonist
-The player-controlled character whose goal is to become a successful ICMon Trainer.
-
-### Professor Oak
-A Pokémon expert who guides the player, provides their first Pokémon, and introduces the quest system.
-
-### Garry
-The protagonist's rival and final opponent.
-
-### ICShopAssistant
-Provides directions, hints, and assistance throughout the game.
-
----
-
-## New Features Added
-
-### New Pokémon
-
-#### Pikachu
-- Located inside the shop.
-- Decorative NPC.
-- Can be interacted with but cannot be collected.
-
-#### Charizard
-- Located in GhostTown.
-- Can be collected and added to the player's Pokémon roster.
-
----
-
-### New Areas
-
-#### Bedroom
-- Personal area belonging to the ICShopAssistant.
-
-#### GhostTown
-- New explorable town accessible from the left exit of the main town.
-- Contains unique scenery and dialogue.
-- Features a collectible Charizard.
-
----
-
-### New Dialogue System
-
-A new dialogue event was added:
-
-```text
-Pokemon added to your collection!
+```bash
+git clone https://github.com/nehachak1/ICMon.git
 ```
 
-This message appears whenever the player wins a battle and obtains a new Pokémon.
-
----
-
-### Motorbike Animation
-
-A new movement animation was introduced:
-
-- The player can ride a motorbike while moving on land.
-- The motorbike sprite can be toggled using the **B** key.
-- Provides an alternative visual appearance during exploration.
-
----
-
-## Technical Improvements
-
-### Event Manager
-
-An Event Manager was implemented to centralize event handling.
-
-Responsibilities:
-
-- Track active events
-- Register new events
-- Remove completed events
-- Coordinate event execution
-
-This replaces the need for separate registration and unregistration systems.
-
-### Pause Menu and Fight Events
-
-A custom pause system was implemented using:
-
-```text
-SuspendWithEvent(FightEvent)
-```
-
-When a battle starts:
-
-1. Active events are suspended.
-2. The battle event is executed.
-3. Suspended events resume after the battle ends.
-
-This ensures smooth transitions between exploration and combat.
-
----
+1. Open the folder in IntelliJ IDEA as a Maven project, using JDK 17 or later.
+2. Let Maven download the dependencies.
+3. Run `icmon/src/main/java/ch/epfl/cs107/Play.java`.
 
 ## Project Structure
 
 ```text
-ICMon
-├── Areas
-│   ├── Town
-│   ├── GhostTown
-│   ├── Laboratory
-│   ├── Shop
-│   └── Bedroom
-│
-├── Characters
-│   ├── Protagonist
-│   ├── Professor Oak
-│   ├── Garry
-│   └── ICShopAssistant
-│
-├── Pokemon
-│   ├── Pikachu
-│   └── Charizard
-│
-├── Events
-│   ├── EventManager
-│   ├── FightEvent
-│   └── QuestEvents
-│
-└── Battles
+├── icmon/            the game
+│   ├── src/          areas, actors, events and battles
+│   ├── Conception.md design notes
+│   └── HELP.md       gameplay guide
+├── game-engine/      engine provided by the course
+└── tutos/            course tutorials
 ```
 
----
+## Course Context
 
-## Technologies
-
-- Java
-- Object-Oriented Programming
-- Event-Driven Architecture
-- Sprite Animation System
-- Turn-Based Combat Mechanics
-
----
-
-## Learning Objectives
-
-- Game Development
-- Event Management Systems
-- NPC Interaction Design
-- Turn-Based Battle Systems
-- State Management
-- Object-Oriented Programming
-- Quest and Dialogue Systems
-
----
-
-## Gameplay Goal
-
-Explore the world, complete quests, collect Pokémon, defeat rival trainers, and overcome Garry in the final battle to become a true ICMon Trainer.
+Built for **CS-107 Introduction to Programming** at EPFL, on top of the course's game engine.
